@@ -236,7 +236,7 @@ Project `Fluid Size` was created around 60`arc min`.
 As you can see, it's too complicated and there are a lot of things you need.
 
 So, I set the **default values for five devices**(High-resolution, Desktop, Laptop, Tablet, Phone), and if **only one size value is required**, it is converted to a value for each device.
-Besides, the API is almost the same.  
+Besides, the [API](https://github.com/black7375/fluid-size/wiki/API) is almost the same.  
 
 The calculation process is as follows:
 1. Size specification
