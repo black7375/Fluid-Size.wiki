@@ -10,21 +10,23 @@ Please refer to the attached LaTeX code.
 <!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
 **Table of Contents**
 
+- [Triger](#Triger)
 - [Background](#background)
     - [Inspired](#inspired)
     - [Visual Angle](#visual-angle)
-    - [Formulas](#formulas)
-        - [Basic Formula](#basic-formula)
-        - [Convert to familiar units](#convert-to-familiar-units)
-            - [`Point` Height](#point-height)
-            - [`Point` to `Pixel` && Redefined](#point-to-pixel--redefined)
-        - [Summary](#summary)
-    - [Apply](#apply)
-        - [Relation && Typical value](#relation--typical-value)
-        - [Calculates](#calculates)
-        - [`Fluid Size` Calculation Process](#fluid-size-calculation-process)
-        - [Summary](#summary-1)
-    - [Reference](#reference)
+- [Formulas](#formulas)
+    - [Basic Formula](#basic-formula)
+    - [Convert to familiar units](#convert-to-familiar-units)
+        - [`Point` Height](#point-height)
+        - [`Point` to `Pixel` && Redefined](#point-to-pixel--redefined)
+   - [Summary](#summary)
+- [Apply](#apply)
+    - [Relation && Typical value](#relation--typical-value)
+    - [Calculates](#calculates)
+    - [`Fluid Size` Calculation Process](#fluid-size-calculation-process)
+    - [Summary](#summary-1)
+- [Reference](#reference)
+
 
 <!-- markdown-toc end -->
 
@@ -242,6 +244,7 @@ Tablets and phones are assumed to be used vertically, and scaling values are con
 
 I calculated the ideal values before making the code.  
 At first, when calculating based on 20`arc min`, the values were too small that I was embarrassed, so I found a suitable value and 60`arc min` came out.
+
 | **Device**      | 20`arc min`(`px`) | 60`arc min`(`px`) |
 |-----------------|------------------:|------------------:|
 | High-resolution |              7.03 |              21.1 |
@@ -253,14 +256,15 @@ At first, when calculating based on 20`arc min`, the values were too small that 
 
 
 **Result**
+
 Project `Fluid Size` was created around 60`arc min`.
 
 ### `Fluid Size` Calculation Process
 
 As you can see, it's too complicated and there are a lot of things you need.
 
-So, I set the **default values for five devices**(High-resolution, Desktop, Laptop, Tablet, Phone), and if **only one size value is required**, it is converted to a value for each device.
-Besides, the [API](https://github.com/black7375/fluid-size/wiki/API) is almost the same.  
+So, I set the **default values for five devices**(High-resolution, Desktop, Laptop, Tablet, Phone), and if **only one size value is required**, it is converted to a value for each device.  
+Besides, the [Wiki:API](https://github.com/black7375/fluid-size/wiki/API) is almost the same.  
 
 The calculation process is as follows:
 1. Size specification
@@ -322,7 +326,6 @@ body {
 - Google: [Material](https://material.io/design/typography/the-type-system.html)
 -  Microsoft: [UWP](https://docs.microsoft.com/en-us/windows/uwp/design/style/typography),  [Win32](https://docs.microsoft.com/en-us/windows/win32/uxguide/vis-fonts)
 
-
 **Readability by screen size and distance**
 - [Human Factors Design Guidance For Driver-Vehicle Interfaces](https://www.nhtsa.gov/sites/nhtsa.dot.gov/files/documents/812360_humanfactorsdesignguidance.pdf)
 - [Legibility: how to make text convenient to read](https://uxdesign.cc/legibility-how-to-make-text-convenient-to-read-7f96b84bd8af)
@@ -330,7 +333,6 @@ body {
 - [Font Size and Legibility for Videowall Content](https://www.extron.com/article/videowallfontsize)
 - [What Are The Recommended Font And Screen Sizes For Xhibit Signage Displays?](https://support.mvixusa.com/s/article/what-are-the-recommended-font-and-screen-sizes-for-xhibit-signage-displays)
 - [Character and Symbol Size](https://www.hf.faa.gov/Webtraining/VisualDisplays/text/size1a.htm)
-
 
 **Scaling algorithm for real-time liquidity**
 - [Scale Typography For Any Screen Size](https://css-tricks.com/books/fundamental-css-tactics/scale-typography-screen-size/)
