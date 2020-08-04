@@ -1,11 +1,13 @@
 :rotating_light:**NOTICE**:rotating_light:
 
-I used `https://render.githubusercontent.com/render/math?math=` as a tool for loading formulas, but it seems to be some errors.  
+I used `https://render.githubusercontent.com/render/math?math=` as a tool for loading formulas, but there may be errors when loading..  
 Please refer to the attached LaTeX code.
 * [A hack for showing LaTeX formulas in GitHub markdown.md](https://gist.github.com/a-rodin/fef3f543412d6e1ec5b6cf55bf197d7b)
 
+If you find the error, I would appreciate it if you correct it.
+
 ---
-**[Korean Docs(한국어)](https://black7375.tumblr.com/post/617559750421446656/)**
+**[:kr:  Korean Docs(한국어)](https://black7375.tumblr.com/post/617559750421446656/)**
 
 <!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
 **Table of Contents**
@@ -77,20 +79,20 @@ Assessing readability based on `Arc Minutes` figures is as follows:
 - `20`: Optimal size
 
 Here is a formula that calculates the height of the text we need to figure out.
-It was assumed that ![D](https://render.githubusercontent.com/render/math?math=D) and ![V](https://render.githubusercontent.com/render/math?math=V) were known.
+It was assumed that ![D](https://render.githubusercontent.com/render/math?math=\large%20D) and ![V](https://render.githubusercontent.com/render/math?math=\large%20V) were known.
 
-![formula](https://render.githubusercontent.com/render/math?math=H%20=%201000%20\times%20D%20\times%20\tan({V%20\over%2060}))
+![formula](https://render.githubusercontent.com/render/math?math=\huge%20H%20=%201000%20\times%20D%20\times%20\tan({V%20\over%2060}))
 ```latex
 H = 1000 \times D \times \tan({V \over 60})
 ```
 
 ![Screenshot_2020-05-08 Human Factors Design Guidance - 812360_humanfactorsdesignguidance pdf](https://user-images.githubusercontent.com/25581533/89019782-5e660000-d30d-11ea-89c3-76b902d4fce0.png)
-- ![H](https://render.githubusercontent.com/render/math?math=H): Symbol Height(`Millimeter`)
-- ![D](https://render.githubusercontent.com/render/math?math=D): Distance to Screen(`Meter`)
-- ![V](https://render.githubusercontent.com/render/math?math=V): Visual Angle(`Arc Minutes`)
+- ![H](https://render.githubusercontent.com/render/math?math=\large%20H): Symbol Height(`Millimeter`)
+- ![D](https://render.githubusercontent.com/render/math?math=\large%20D): Distance to Screen(`Meter`)
+- ![V](https://render.githubusercontent.com/render/math?math=\large%20V): Visual Angle(`Arc Minutes`)
 
 
-![H](https://render.githubusercontent.com/render/math?math=H) is the goal and I called it `fit size`.
+![H](https://render.githubusercontent.com/render/math?math=\large%20H) is the goal and I called it `fit size`.
 
 ### Convert to familiar units
 
@@ -101,44 +103,45 @@ If you do some processing on this, you can get a `point` unit value  with a simp
 
 Based on the two expressions:
 
-![formula](https://render.githubusercontent.com/render/math?math=H_s%20=%20\frac{S}{\sqrt{R^2%20+%201}})
+![formula](https://render.githubusercontent.com/render/math?math=\huge%20H_s%20=%20\frac{S}{\sqrt{R^2%20%2B%201}})
 ```latex
 H_s =  \frac{S}{\sqrt{R^2 + 1}}
 ```
-- ![H_s](https://render.githubusercontent.com/render/math?math=H_s): Inch based Height(`Inch`)
-- ![S](https://render.githubusercontent.com/render/math?math=S): Screen's Diagonal(`Inch`)
+- ![H_s](https://render.githubusercontent.com/render/math?math=\large%20H_s): Inch based Height(`Inch`)
+- ![S](https://render.githubusercontent.com/render/math?math=\large%20S): Screen's Diagonal(`Inch`)
 
-![formula](https://render.githubusercontent.com/render/math?math=R%20=%20{w%20\over%20h})
+![formula](https://render.githubusercontent.com/render/math?math=\huge%20R%20=%20{w%20\over%20h})
 ```latex
 R = {w \over h}
 ```
-- ![R](https://render.githubusercontent.com/render/math?math=R): Aspect ratio(`Number`)
-- ![w](https://render.githubusercontent.com/render/math?math=w): Horizontal Resolution(`Pixel`)
-- ![h](https://render.githubusercontent.com/render/math?math=h): Vertical Resolution(`Pixel`)
+- ![R](https://render.githubusercontent.com/render/math?math=\large%20R): Aspect ratio(`Number`)
+- ![w](https://render.githubusercontent.com/render/math?math=\large%20w): Horizontal Resolution(`Pixel`)
+- ![h](https://render.githubusercontent.com/render/math?math=\large%20h): Vertical Resolution(`Pixel`)
 
 **Result**
 
 This equation is derived.
 
-![formola](https://render.githubusercontent.com/render/math?math=T%20=%20H%20\times%20{h%20\over%20H_s}%20\div%2072)
+![formola](https://render.githubusercontent.com/render/math?math=\huge%20T%20=%20H%20\times%20{h%20\over%20H_s}%20\div%2072)
 ```latex
 T = H \times {h \over H_s} \div 72
 ```
-- ![T](https://render.githubusercontent.com/render/math?math=T): Text Height(`Point`)
+- ![T](https://render.githubusercontent.com/render/math?math=\large%20T): Text Height(`Point`)
 
 
 Very simple, right?  
 All numbers are assumed to be positive:
 
-![formula](https://render.githubusercontent.com/render/math?math=\frac{125%20\times%20D%20\times%20\tan({V%20\over%2060})%20\times%20\sqrt{w^2%20+%20h^2}}{9%20\times%20S})
+![formula](https://render.githubusercontent.com/render/math?math=\huge%20\frac{125%20\times%20D%20\times%20\tan({V%20\over%2060})%20\times%20\sqrt{w^2%20%2B%20h^2}}{9%20\times%20S})
 ```latex
 \frac{125 \times D \times \tan({V \over 60}) \times \sqrt{w^2 + h^2}}{9 \times S}
 ```
 
 **Other units cleanup**
-- ![D_{mm}](https://render.githubusercontent.com/render/math?math=D_{mm}): `Meter` * `0.001` => `Millimeter`
-- ![\tan()](https://render.githubusercontent.com/render/math?math=\tan()): `Arc Minutes` * `π / (180 * 60)` => `Radian` (The basic unit of trigonometric functions is `Radian`.)
-![formula](https://render.githubusercontent.com/render/math?math=\frac{D_{mm}%20\times%20\tan({\pi%20\times%20V%20\over%2010800})%20\times%20\sqrt{w^2%20+%20h^2}}{72%20\times%20S})
+- ![D_{mm}](https://render.githubusercontent.com/render/math?math=\large%20D_{mm}): `Meter` * `0.001` => `Millimeter`
+- ![\tan()](https://render.githubusercontent.com/render/math?math=\large%20\tan()): `Arc Minutes` * `π / (180 * 60)` => `Radian` (The basic unit of trigonometric functions is `Radian`.)
+
+![formula](https://render.githubusercontent.com/render/math?math=\huge%20\frac{D_{mm}%20\times%20\tan({\pi%20\times%20V%20\over%2010800})%20\times%20\sqrt{w^2%20%2B%20h^2}}{72%20\times%20S})
 ```latex
 \frac{D_{mm} \times \tan({\pi \times V \over 10800}) \times \sqrt{w^2 + h^2}}{72 \times S}
 ```
@@ -148,25 +151,27 @@ All numbers are assumed to be positive:
 Finally, you can convert `Point` to `Pixel` units used on the web.
 - [CSS Length Explained](https://hacks.mozilla.org/2013/09/css-length-explained/)
 
-CSS standards are 96dpi, so multiply by ![formula](https://render.githubusercontent.com/render/math?math={96%20\over%2072}%20=%20{4%20\over%203}) to finish.
-![formula](https://render.githubusercontent.com/render/math?math=\frac{D%20\times%20\tan({\pi%20\times%20V%20\over%2010800})%20\times%20\sqrt{w^2%20+%20h^2}}{54%20\times%20S})
+CSS standards are 96dpi, so multiply by ![formula](https://render.githubusercontent.com/render/math?math=\Large%20{96%20\over%2072}%20=%20{4%20\over%203}) to finish.
+
+![formula](https://render.githubusercontent.com/render/math?math=\huge%20\frac{D%20\times%20\tan({\pi%20\times%20V%20\over%2010800})%20\times%20\sqrt{w^2%20%2B%20h^2}}{54%20\times%20S})
 ```latex
 \frac{D \times \tan({\pi \times V \over 10800}) \times \sqrt{w^2 + h^2}}{54 \times S}
 ```
-- ![D](https://render.githubusercontent.com/render/math?math=D): Distance to Screen(`Milimeter`)
-- ![V](https://render.githubusercontent.com/render/math?math=V): Visual Angle(`Arc Minutes`)
-- ![S](https://render.githubusercontent.com/render/math?math=S): Screen's Diagonal(`Inch`)
-- ![w](https://render.githubusercontent.com/render/math?math=w): Horizontal Resolution(`Pixel`)
-- ![h](https://render.githubusercontent.com/render/math?math=h): Vertical Resolution(`Pixel`)
+- ![D](https://render.githubusercontent.com/render/math?math=\large%20D): Distance to Screen(`Milimeter`)
+- ![V](https://render.githubusercontent.com/render/math?math=\large%20V): Visual Angle(`Arc Minutes`)
+- ![S](https://render.githubusercontent.com/render/math?math=\large%20S): Screen's Diagonal(`Inch`)
+- ![w](https://render.githubusercontent.com/render/math?math=\large%20w): Horizontal Resolution(`Pixel`)
+- ![h](https://render.githubusercontent.com/render/math?math=\large%20h): Vertical Resolution(`Pixel`)
 
 In addition,
-![ppi](https://render.githubusercontent.com/render/math?math={\sqrt{w^2%20+%20h^2}%20\over%20S})
+
+![ppi](https://render.githubusercontent.com/render/math?math=\huge%20{\sqrt{w^2%20%2B%20h^2}%20\over%20S})
 ```latex
 {\sqrt{w^2 + h^2} \over S}
 ```
 is a `ppi`, so if you know the `ppi` value in advance,
 
-![formula](https://render.githubusercontent.com/render/math?math=\frac{D%20\times%20\tan({\pi%20\times%20V%20\over%2010800})%20\times%20ppi}{54})
+![formula](https://render.githubusercontent.com/render/math?math=\huge%20\frac{D%20\times%20\tan({\pi%20\times%20V%20\over%2010800})%20\times%20ppi}{54})
 ```latex
 \frac{D \times \tan({\pi \times V \over 10800}) \times ppi}{54}
 ```
