@@ -132,18 +132,18 @@ T = H \times {h \over H_s} \div 72
 Very simple, right?  
 All numbers are assumed to be positive:
 
-![formula](https://render.githubusercontent.com/render/math?math=\huge%20\frac{125%20\times%20D%20\times%20\tan({V%20\over%2060})%20\times%20\sqrt{w^2%20%2B%20h^2}}{9%20\times%20S})
+![formula](https://render.githubusercontent.com/render/math?math=\huge%20T%20=%20\frac{125%20\times%20D%20\times%20\tan({V%20\over%2060})%20\times%20\sqrt{w^2%20%2B%20h^2}}{9%20\times%20S})
 ```latex
-\frac{125 \times D \times \tan({V \over 60}) \times \sqrt{w^2 + h^2}}{9 \times S}
+T = \frac{125 \times D \times \tan({V \over 60}) \times \sqrt{w^2 + h^2}}{9 \times S}
 ```
 
 **Other units cleanup**
 - ![D_{mm}](https://render.githubusercontent.com/render/math?math=\large%20D_{mm}): `Meter` * `0.001` => `Millimeter`
 - ![\tan()](https://render.githubusercontent.com/render/math?math=\large%20\tan()): `Arc Minutes` * `π / (180 * 60)` => `Radian` (The basic unit of trigonometric functions is `Radian`.)
 
-![formula](https://render.githubusercontent.com/render/math?math=\huge%20\frac{D_{mm}%20\times%20\tan({\pi%20\times%20V%20\over%2010800})%20\times%20\sqrt{w^2%20%2B%20h^2}}{72%20\times%20S})
+![formula](https://render.githubusercontent.com/render/math?math=\huge%20T%20=%20\frac{D_{mm}%20\times%20\tan({\pi%20\times%20V%20\over%2010800})%20\times%20\sqrt{w^2%20%2B%20h^2}}{72%20\times%20S})
 ```latex
-\frac{D_{mm} \times \tan({\pi \times V \over 10800}) \times \sqrt{w^2 + h^2}}{72 \times S}
+T = \frac{D_{mm} \times \tan({\pi \times V \over 10800}) \times \sqrt{w^2 + h^2}}{72 \times S}
 ```
 
 #### `Point` to `Pixel` && Redefined
@@ -153,11 +153,12 @@ Finally, you can convert `Point` to `Pixel` units used on the web.
 
 CSS standards are 96dpi, so multiply by ![formula](https://render.githubusercontent.com/render/math?math=\Large%20{96%20\over%2072}%20=%20{4%20\over%203}) to finish.
 
-![formula](https://render.githubusercontent.com/render/math?math=\huge%20\frac{D%20\times%20\tan({\pi%20\times%20V%20\over%2010800})%20\times%20\sqrt{w^2%20%2B%20h^2}}{54%20\times%20S})
+![formula](https://render.githubusercontent.com/render/math?math=\huge%20T%20=%20\frac{D%20\times%20\tan({\pi%20\times%20V%20\over%2010800})%20\times%20\sqrt{w^2%20%2B%20h^2}}{54%20\times%20S})
 ```latex
-\frac{D \times \tan({\pi \times V \over 10800}) \times \sqrt{w^2 + h^2}}{54 \times S}
+T = \frac{D \times \tan({\pi \times V \over 10800}) \times \sqrt{w^2 + h^2}}{54 \times S}
 ```
-- ![D](https://render.githubusercontent.com/render/math?math=\large%20D): Distance to Screen(`Milimeter`)
+- ![T](https://render.githubusercontent.com/render/math?math=\large%20T): Text Height(`Pixel`)
+- ![D](https://render.githubusercontent.com/render/math?math=\large%20D): Distance to Screen(`Millimeter`)
 - ![V](https://render.githubusercontent.com/render/math?math=\large%20V): Visual Angle(`Arc Minutes`)
 - ![S](https://render.githubusercontent.com/render/math?math=\large%20S): Screen's Diagonal(`Inch`)
 - ![w](https://render.githubusercontent.com/render/math?math=\large%20w): Horizontal Resolution(`Pixel`)
@@ -165,15 +166,15 @@ CSS standards are 96dpi, so multiply by ![formula](https://render.githubusercont
 
 In addition,
 
-![ppi](https://render.githubusercontent.com/render/math?math=\huge%20{\sqrt{w^2%20%2B%20h^2}%20\over%20S})
+![ppi](https://render.githubusercontent.com/render/math?math=\huge%20ppi%20=%20{\sqrt{w^2%20%2B%20h^2}%20\over%20S})
 ```latex
-{\sqrt{w^2 + h^2} \over S}
+ppi = {\sqrt{w^2 + h^2} \over S}
 ```
 is a `ppi`, so if you know the `ppi` value in advance,
 
-![formula](https://render.githubusercontent.com/render/math?math=\huge%20\frac{D%20\times%20\tan({\pi%20\times%20V%20\over%2010800})%20\times%20ppi}{54})
+![formula](https://render.githubusercontent.com/render/math?math=\huge%20T%20=%20\frac{D%20\times%20\tan({\pi%20\times%20V%20\over%2010800})%20\times%20ppi}{54})
 ```latex
-\frac{D \times \tan({\pi \times V \over 10800}) \times ppi}{54}
+T = \frac{D \times \tan({\pi \times V \over 10800}) \times ppi}{54}
 ```
 It can be processed more simply as above.
 
