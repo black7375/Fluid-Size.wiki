@@ -1,3 +1,15 @@
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
+**Table of Contents**
+
+- [Font](#font)
+- [Box](#box)
+- [Options](#options)
+    - [unit](#unit)
+    - [max](#max)
+    - [limit](#limit)
+
+<!-- markdown-toc end -->
+
 ## Font
 | API                                          | CSS                                                                               |
 |----------------------------------------------|-----------------------------------------------------------------------------------|
@@ -26,3 +38,52 @@
 | padding-bottom($size, $options or $max-size) | [padding-bottom](https://developer.mozilla.org/en-US/docs/Web/CSS/padding)    |
 | padding-left($size, $options or $max-size)   | [padding-left](https://developer.mozilla.org/en-US/docs/Web/CSS/padding)      |
 | padding-right($size, $options or $max-size)  | [padding-right](https://developer.mozilla.org/en-US/docs/Web/CSS/padding)     |
+
+
+## Options
+
+Options consist of global and scoped options.
+
+- Global Option: Setting it as a `variable` changes the default value of the whole.
+- Scoped Option: It is provided as an argument(`map` type) to the function, and when used, applies only to the current value.
+
+```scss
+// Global Option
+$option1: value1;
+$option2: value2;
+
+// Scoped Option
+body {
+  @include font-size(16px, (option1: value1, option2: value2));
+}
+```
+
+
+| API   | Description                   | Default | Types             | Global Variable | Scoped Key        | Dependency      |
+|-------|-------------------------------|---------|-------------------|-----------------|-------------------|-----------------|
+| unit  | Unit of result                | `each`  | `each` or Units   | $fls-unit       | unit              | None            |
+| max   | Max size                      | `null`  | `null` or Length  | $fls-max        | max <br> max-size | None            |
+| limit | A method of limiting the size | `size`  | `size` or `break` | $fls-limit      | limit             | max: not `null` |
+
+### unit
+
+The units of results can be set.
+
+- `each`(default): Font(`rem`), Box(`px`);
+- Units: `px`, `pt`, `em`, `rem` , ...Etc. Please refer to [sass-unitconverter](https://github.com/black7375/sass-unitconverter).
+
+
+### max
+
+Limit the maximum size.
+
+- `null`(default): Do not limit the size.
+- Length: A number with units. (It should be instantiated.)
+
+
+### limit
+
+A method of limiting the size.
+
+- `size`(default): Limit the size assigned to each brake. (Changing slowly)
+- `break`: Leave the size assigned to each brake and add a brake point. (Changes rapidly and stops)
