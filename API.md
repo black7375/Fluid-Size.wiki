@@ -478,16 +478,16 @@ body {
   }
 }
 
-// Set to break - develop..
+// Set to break
 @media (min-width: 480px) {  // Phone - Replace
   body {
     font-size: 17px;
   }
 }
 
-@media (min-width: 664px) { // Add fluid break
+@media (min-width: 664px) { // Add fluid break(size: 17px~16px, break: 664px~tablet)
   body {
-    font-size: calc(-0.16086vw + 18.06811px);
+    font-size: font-size: calc(-0.95279vw + 23.32655px);
   }
 }
 
