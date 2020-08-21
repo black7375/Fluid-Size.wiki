@@ -18,9 +18,11 @@
 ## Basics
 Just use the name of the API with `@include`!!
 ```scss
-@include property($size, $max-size);
-// or
-@include property($size, $options);
+tag {
+  @include property($size, $max-size);
+  // or
+  @include property($size, $options);
+}
 ```
 
 **Example**
