@@ -16,19 +16,23 @@ If you find the error, I would appreciate it if you correct it.
 - [Background](#background)
     - [Inspired](#inspired)
     - [Visual Angle](#visual-angle)
-- [Formulas](#formulas)
+- [Visual Angle Formulas](#visual-angle-formulas)
     - [Basic Formula](#basic-formula)
     - [Convert to familiar units](#convert-to-familiar-units)
         - [`Point` Height](#point-height)
         - [`Point` to `Pixel` && Redefined](#point-to-pixel--redefined)
-   - [Summary](#summary)
+    - [Summary](#summary)
+- [Scale for devices](#scale-for-devices)
+    - [Responsive](#responsive)
+    - [Responsive Fluid](#responsive-fluid)
+    - [Limited Fluid](#limited-fluid)
+    - [Summary](#summary-1)
 - [Apply](#apply)
     - [Relation && Typical value](#relation--typical-value)
     - [Calculates](#calculates)
     - [`Fluid Size` Calculation Process](#fluid-size-calculation-process)
-    - [Summary](#summary-1)
+    - [Summary](#summary-2)
 - [Reference](#reference)
-
 
 <!-- markdown-toc end -->
 
@@ -66,7 +70,7 @@ This means that the resolution should be enough to distinguish the visual angle 
 ![KallSpat5](https://user-images.githubusercontent.com/25581533/89015594-d11fad00-d306-11ea-86eb-1c4ed9ea6f83.jpg)
 ![output_4180063499](https://user-images.githubusercontent.com/25581533/89015314-5c4c7300-d306-11ea-99c1-fdb202cf01e0.jpg)
 
-## Formulas
+## Visual Angle Formulas
 
 ### Basic Formula
 
@@ -187,6 +191,153 @@ It can be calculated with 5 factors.
 - Horizontal Resolution
 - Vertical Resolution
 
+## Scale for devices
+
+Visual angles allow us to get the `fit size` for each device.  
+However, it is practically difficult to target an infinite number of devices.
+
+Therefore, we need to use a few standard devices.  
+We have to think about how to fill the gap.
+
+### Responsive
+
+Provides `fit size` for breakpoints of each standard device with [media queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries/Using_media_queries).
+
+**Assume**
+- 3 breakpoints total:  `480px`, `768px`, `1280px`.
+- `Fit sizes` are calculated: `18.75px`, `16px`, `17.73px`
+
+
+**Example**
+```scss
+body {
+  font-size: 16px;
+}
+
+@media (min-width:480px) {
+body {
+    font-size: 18.75px;
+  }
+}
+
+@media (min-width:768px) {
+  body {
+    font-size: 16px;
+  }
+}
+
+@media (min-width:1280px) {
+  body {
+    /* Never get larger than this */
+    font-size: 16.73px;
+  }
+}
+```
+
+Static in size, with the disadvantage of changing only at breakpoints.
+
+### Responsive Fluid
+
+Use [viewports](https://developer.mozilla.org/en-US/docs/Glossary/Viewport) that can be set based on the area of the area currently visible.
+
+like this
+
+![formula](https://render.githubusercontent.com/render/math?math=\huge%20vw%20=%20{T%20\over%20w}%20\times%20100)
+```latex
+vw = {T \over w} \times 100
+```
+- ![vw](https://render.githubusercontent.com/render/math?math=\large%20vw): Text Size(`VW`)
+- ![T](https://render.githubusercontent.com/render/math?math=\large%20T): Text Size(`Pixel`)
+- ![w](https://render.githubusercontent.com/render/math?math=\large%20w): Horizontal Resolution(`Pixel`)
+
+Using `vw`, you can always display the same ratio.  
+However, there is no guarantee that the same ratio is the `fit size`.
+
+
+For example, if the ratio based on 2000px is applied equally to a 500px screen, it will be very small.
+- `1vw` at `2000px`: `20px`;
+- `1vw` at `500px`: `5px`
+
+That's why we really need responsive.
+
+**Example**
+```scss
+body {
+  font-size: 16px;
+}
+
+@media (min-width:480px) {
+body {
+    font-size: 3.91vw;
+  }
+}
+
+@media (min-width:768px) {
+  body {
+    font-size: 2.08vw;
+  }
+}
+
+@media (min-width:1280px) {
+  body {
+    /* Never get larger than this */
+    font-size: 1.31vw;
+  }
+}
+```
+
+Still the size change is severe.
+
+### Limited Fluid
+
+To reduce the size change, you can use [`calc()`] to consider the `$min-size` + `$very-small-vw`.
+
+Now, we have to think about how the `$very-small-vw` will be made.  
+But fortunately, there is a pioneer.
+
+Here’s the math, with credit to Mike Riethmuller:  
+![formula](https://render.githubusercontent.com/render/math?math=\huge%20F%20=%20T_m%20%2B%20((T_M%20-%20T_m)%20\times%20\frac{100vw%20-%20w_m}{w_M%20-%20w_m}))
+```latex
+F = T_m + ((T_M - T_m) \times \frac{100vw - w_m}{w_M - w_m})
+```
+- ![F](https://render.githubusercontent.com/render/math?math=\large%20F): Fluid Size(`Calc()`)
+- ![T_m](https://render.githubusercontent.com/render/math?math=\large%20T_m): Minimum Text Size(`Pixel`)
+- ![T_M](https://render.githubusercontent.com/render/math?math=\large%20T_M): Maximum Text Size(`Pixel`)
+- ![w_m](https://render.githubusercontent.com/render/math?math=\large%20w_m): Minimum Width(`Pixel`)
+- ![w_M](https://render.githubusercontent.com/render/math?math=\large%20w_M): Maximum Width(`Pixel`)
+
+One is less because it is specified as a range.
+
+**Example**
+```scss
+body {
+  font-size: 16px;
+}
+
+// fluid-size(18.75px, 16px, 480px, 768px);
+@media (min-width:480px) {
+body {
+    font-size: calc(-0.9548611111vw + 23.33px);
+  }
+}
+
+// fluid-size(16px, 16.73px, 768px, 1280px);
+@media (min-width:768px) {
+  body {
+    font-size:calc(0.142578125vw + 14.905px);
+  }
+}
+```
+
+The size can be fluid and within a defined range.  
+The change is even smooth.
+
+### Summary
+
+- Provides the size to each device with a media query.
+- With `vw`, you can resize according to the ratio of your device.
+- It can be limited by a range of sizes and widths.
+
 ## Apply
 
 ### Relation && Typical value
@@ -274,8 +425,8 @@ Besides, the [Wiki:API](https://github.com/black7375/fluid-size/wiki/API) is alm
 
 The calculation process is as follows:
 1. Size specification
-2. Angle calculations in the devices that would look the smallest(or can you specify which device to reference?)
-3. Generate a `fit size` for each device based on the angle(60`arc min`)
+2. Angle calculations in the devices that would look the smallest(or can you specify which device to reference?, [Options:device](https://github.com/black7375/Fluid-Size/wiki/API#2-device))
+3. Generate a `fit size` for each device based on the angle
 4. Provides fluidity between devices
 
 
@@ -286,26 +437,47 @@ The calculation process is as follows:
 body {
   @include font-size(16px);
 }
- 
+
+/** Tentative Result
+ * INFO
+ * Basis Angle: min angle device(Tablet)
+ *
+ * SIZES
+ * Default:            16px;
+ * Phone:        about 18.75px;
+ * Tablet:       about 16px;
+ * Laptop:       about 16.73px;
+ * Desktop:      about 17.56px;
+ * High-Desktop: about 20.82px;
+ */
+
+
  // Result
- @media (min-width: 480px) {
+body {
+  font-size: 1rem;
+}
+
+@media (min-width: 480px) {  // Phone ~ Tablet
   body {
-    font-size: calc(-0.9504790795vw + 1.4567984055em);
+    font-size: calc(-0.95048vw + 1.4568rem);
   }
 }
-@media (min-width: 768px) {
+
+@media (min-width: 768px) {  // Tablet ~ Laptop
   body {
-    font-size: calc(0.1404102228vw + 0.9331715404em);
+    font-size: calc(0.14041vw + 0.93317rem);
   }
 }
-@media (min-width: 1280px) {
+
+@media (min-width: 1280px) { // Laptop ~ Desktop
   body {
-    font-size: calc(0.1306874648vw + 0.9409497468em);
+    font-size: calc(0.13069vw + 0.94095rem);
   }
 }
-@media (min-width: 1920px) {
+
+@media (min-width: 1920px) { // Desktop ~ HighDesktop
   body {
-    font-size: calc(0.5082290299vw + 0.4878998687em);
+    font-size: calc(0.50823vw + 0.4879rem);
   }
 }
 ```
