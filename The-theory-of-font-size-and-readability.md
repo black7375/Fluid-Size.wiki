@@ -207,6 +207,7 @@ Provides `fit size` for breakpoints of each standard device with [media queries]
 - 3 breakpoints total:  `480px`, `768px`, `1280px`.
 - `Fit sizes` are calculated: `18.75px`, `16px`, `17.73px`
 
+![responsive](https://user-images.githubusercontent.com/25581533/90850237-a3a3ad80-e360-11ea-919e-c5714db99ce7.gif)
 
 **Example**
 ```scss
@@ -260,6 +261,8 @@ For example, if the ratio based on 2000px is applied equally to a 500px screen, 
 
 That's why we really need responsive.
 
+![fluid+responsive](https://user-images.githubusercontent.com/25581533/90850248-a900f800-e360-11ea-8792-a5231d11d3ea.gif)
+
 **Example**
 ```scss
 body {
@@ -295,6 +298,9 @@ To reduce the size change, you can use [`calc()`](https://developer.mozilla.org/
 Now, we have to think about how the `$very-small-vw` will be made.  
 But fortunately, there is a pioneer.
 
+It uses It sets the `$min size`, `$max-size`, `$min-width` and `$max-width` to allow fluid resizing between the two.  
+This called `CSS locks`.
+
 Here’s the math, with credit to Mike Riethmuller:  
 ![formula](https://render.githubusercontent.com/render/math?math=\huge%20F%20=%20T_m%20%2B%20((T_M%20-%20T_m)%20\times%20\frac{100vw%20-%20w_m}{w_M%20-%20w_m}))
 ```latex
@@ -305,6 +311,8 @@ F = T_m + ((T_M - T_m) \times \frac{100vw - w_m}{w_M - w_m})
 - ![T_M](https://render.githubusercontent.com/render/math?math=\large%20T_M): Maximum Text Size(`Pixel`)
 - ![w_m](https://render.githubusercontent.com/render/math?math=\large%20w_m): Minimum Width(`Pixel`)
 - ![w_M](https://render.githubusercontent.com/render/math?math=\large%20w_M): Maximum Width(`Pixel`)
+
+![fluid+limited](https://user-images.githubusercontent.com/25581533/90850521-67248180-e361-11ea-95be-5c8ba0f7b202.gif)
 
 One is less because it is specified as a range.
 
@@ -513,6 +521,7 @@ body {
 - [Character and Symbol Size](https://www.hf.faa.gov/Webtraining/VisualDisplays/text/size1a.htm)
 
 **Scaling algorithm for real-time liquidity**
+- [The State of Fluid Web Typography](https://betterwebtype.com/articles/2019/05/14/the-state-of-fluid-web-typography/)
 - [Scale Typography For Any Screen Size](https://css-tricks.com/books/fundamental-css-tactics/scale-typography-screen-size/)
 - [Fluid Typography](https://css-tricks.com/snippets/css/fluid-typography/)
 - [Simplified Fluid Typography](https://css-tricks.com/simplified-fluid-typography/)
