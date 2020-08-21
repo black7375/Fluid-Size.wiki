@@ -290,7 +290,7 @@ Still the size change is severe.
 
 ### Limited Fluid
 
-To reduce the size change, you can use [`calc()`] to consider the `$min-size` + `$very-small-vw`.
+To reduce the size change, you can use [`calc()`](https://developer.mozilla.org/ko/docs/Web/CSS/calc) to consider the `$min-size` + `$very-small-vw`.
 
 Now, we have to think about how the `$very-small-vw` will be made.  
 But fortunately, there is a pioneer.
