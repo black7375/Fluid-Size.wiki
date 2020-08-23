@@ -419,10 +419,18 @@ At first, when calculating based on 20`arc min`, the values were too small that 
 | Phone           |              6.33 |                19 |
 
 
+**Have a problem?**
 
-**Result**
+Under the following conditions([Demo](https://codepen.io/black7375/pen/qBZqMbm?editors=0100) - Try menu `View Compiled SCSS`.):
+- `10.2″` screen
+- displaying at 1920 by 720 `pixels`
+- `818 millimeters` away
+- `20 arc min`
 
-Project `Fluid Size` was created around 60`arc min`.
+Result is `17.72 px`.
+
+The formula doesn't seem to have a big problem.  
+I think it's based on modern high-resolution devices.
 
 ### `Fluid Size` Calculation Process
 
