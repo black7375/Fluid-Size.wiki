@@ -11,6 +11,9 @@
     - [4) min](#4-min)
     - [5) max](#5-max)
     - [6) limit](#6-limit)
+- [Other Customize](#other-customize)
+    - [1) Base Values](#1-base-values)
+    - [2) Breakpoints](#2-breakpoints)
 
 <!-- markdown-toc end -->
 
@@ -80,6 +83,8 @@ $option2: value2;
 
 // Scoped Option
 tag {
+  @include property($size, $max-size);
+  // or
   @include property($size, (option1: value1, option2: value2));
 }
 ```
@@ -103,7 +108,7 @@ How to resize when the viewport changes.
 - None
 
 **Types**
-- `fluid`: Size changes dynamically. (fluid)
+- `fluid`(default): Size changes dynamically. (fluid)
 - `fit`: Size changes statically. (responsive)
 
 **Usage**
@@ -140,7 +145,7 @@ Device to be criterion of visual angle.
 - None
 
 **Types**
-- `min`: Based on the device that will looks the smallest,
+- `min`(default): Based on the device that will looks the smallest,
 - `max`: Based on the device that will looks the largest,
 - Device's key: Key set in `map`(`breakpoints`).
 
@@ -510,4 +515,84 @@ body {
     font-size: 17px;
   }
 }
+```
+
+### Other Customize
+
+Covers other customizable items.
+
+#### 1) Base Values
+
+[sass-unitconverter](https://github.com/black7375/sass-unitconverter)'s options.
+
+- `$root-font-size`(`16px`): Base font size in pixel for converting `rem` to absolute lengths.
+- `$base-font-size`(`$root-font-size`): Base font size in pixel for converting `em` to absolute lengths.
+
+### 2) Breakpoints
+
+Detailed values of each device.
+
+**Width && Height**
+```scss
+$phone-width:  480px;
+$phone-height: 854px;
+
+$tablet-width:   768px;
+$tablet-height: 1024px;
+
+$laptop-width:  1280px;
+$laptop-height:  720px;
+
+$desktop-width:  1920px;
+$desktop-height: 1080px;
+
+$high-desktop-width:  2560px;
+$high-desktop-height: 1440px;
+```
+
+**Breakpoints Width && Breakpoints Height**
+```scss
+$breakpoints: (        // px
+  phone:        $phone-width,
+  tablet:       $tablet-width,
+  laptop:       $laptop-width,
+  desktop:      $desktop-width,
+  high-desktop: $high-desktop-width
+);
+
+$breakpoints-height: ( // px
+  phone:        $phone-height,
+  tablet:       $tablet-height,
+  laptop:       $laptop-height,
+  desktop:      $desktop-height,
+  high-desktop: $high-desktop-height
+);
+```
+
+**Screen Size && Screen Distances**
+```scss
+$screen-sizes: (       // inch
+  phone:        5,
+  tablet:       10.2,
+  laptop:       14,
+  desktop:      24,
+  high-desktop: 27
+);
+
+$screen-distances: (   // 10cm
+  phone:        3,
+  tablet:       4,
+  laptop:       5,
+  desktop:      6,
+  high-desktop: 6
+);
+```
+
+**Alias**
+```scss
+$phone:        $phone-width;
+$tablet:       $tablet-width;
+$laptop:       $laptop-width;
+$desktop:      $desktop-width;
+$high-desktop: $high-desktop-width;
 ```
