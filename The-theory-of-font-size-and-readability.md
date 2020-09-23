@@ -26,6 +26,8 @@ If you find the error, I would appreciate it if you correct it.
     - [Responsive](#responsive)
     - [Responsive Fluid](#responsive-fluid)
     - [Limited Fluid](#limited-fluid)
+        - [CSS Lock](#css-lock)
+        - [In `$min-size` + `$very-small-vw` form](#in-min-size--very-small-vw-form)
     - [Summary](#summary-1)
 - [Apply](#apply)
     - [Relation && Typical value](#relation--typical-value)
@@ -109,7 +111,7 @@ Based on the two expressions:
 
 ![formula](https://render.githubusercontent.com/render/math?math=\huge%20H_s%20=%20\frac{S}{\sqrt{R^2%20%2B%201}})
 ```latex
-H_s =  \frac{S}{\sqrt{R^2 + 1}}
+H_s = \frac{S}{\sqrt{R^2 + 1}}
 ```
 - ![H_s](https://render.githubusercontent.com/render/math?math=\large%20H_s): Inch based Height(`Inch`)
 - ![S](https://render.githubusercontent.com/render/math?math=\large%20S): Screen's Diagonal(`Inch`)
@@ -298,6 +300,7 @@ To reduce the size change, you can use [`calc()`](https://developer.mozilla.org/
 Now, we have to think about how the `$very-small-vw` will be made.  
 But fortunately, there is a pioneer.
 
+#### CSS Lock
 It uses It sets the `$min size`, `$max-size`, `$min-width` and `$max-width` to allow fluid resizing between the two.  
 This called `CSS locks`.
 
@@ -311,6 +314,49 @@ F = T_m + ((T_M - T_m) \times \frac{100vw - w_m}{w_M - w_m})
 - ![T_M](https://render.githubusercontent.com/render/math?math=\large%20T_M): Maximum Text Size(`Pixel`)
 - ![w_m](https://render.githubusercontent.com/render/math?math=\large%20w_m): Minimum Width(`Pixel`)
 - ![w_M](https://render.githubusercontent.com/render/math?math=\large%20w_M): Maximum Width(`Pixel`)
+
+The expression is tidy.  
+But if there is one drawback, it is expressed as follows and is not abbreviated.
+```css
+calc(16px + ((17.73px - 16px) * ((100vw - 768px) / (1280px - 768px)));
+```
+
+It may cause performance problems.
+
+#### In `$min-size` + `$very-small-vw` form
+Let's make it the ideal form that we first envisioned.
+
+**Cub function**
+
+Based on the two expressions:
+
+![formula](https://render.githubusercontent.com/render/math?math=\huge%20F_r%20=%20\frac{T_M%20-%20T_m}{w_M%20-%20w_m})
+```latex
+F_r = \frac{T_M - T_m}{w_M - w_m}
+```
+- ![F_r](https://render.githubusercontent.com/render/math?math=\large%20F_r): Fluid Rate(`Number`)
+
+![formula](https://render.githubusercontent.com/render/math?math=\huge%20F_b%20=%20T_m%20-%20(F_r%20\times%20w_m))
+```latex
+F_b = T_m - (F_r \times w_m)
+```
+- ![F_b](https://render.githubusercontent.com/render/math?math=\large%20F_b): Based Size(`Pixel`)
+
+**Result**
+
+Combine like this.
+
+![formola](https://render.githubusercontent.com/render/math?math=\huge%20F%20=%20\pm%20F_b%20%2B%20(100%20\times%20F_r)vw)
+```latex
+F = \pm F_b + (100 \times F_r)vw
+```
+
+Shall we actually put in a value?
+- ![F_r](https://render.githubusercontent.com/render/math?math=\large%20F_r): `0.00338`
+- ![F_b](https://render.githubusercontent.com/render/math?math=\large%20F_b): `13.405px`
+- ![F](https://render.githubusercontent.com/render/math?math=\large%20F): `calc(13.405px + 0.33789vw)`
+
+Yes!! Now we've achieved the form we want :tada::tada:
 
 ![fluid+limited](https://user-images.githubusercontent.com/25581533/90850521-67248180-e361-11ea-95be-5c8ba0f7b202.gif)
 
@@ -329,10 +375,10 @@ body {
   }
 }
 
-// fluid-size(16px, 16.73px, 768px, 1280px);
+// fluid-size(16px, 17.73px, 768px, 1280px);
 @media (min-width:768px) {
   body {
-    font-size:calc(0.142578125vw + 14.905px);
+    font-size:calc(0.33789vw + 13.405px);
   }
 }
 ```
