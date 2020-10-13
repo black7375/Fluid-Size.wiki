@@ -415,6 +415,7 @@ Mobile(`1136x640~2688x1242 px`) < Tablet(`1280x800~2732x2048 px`) < Monitor(`192
 Breakpoints for each device can be found at the following website.
 - [Media Queries for Standard Devices](https://css-tricks.com/snippets/css/media-queries-for-standard-devices/)
 - [Responsive breakpoints in 2020](https://howto-wordpress-tips.com/responsive-breakpoints-tutorial/)
+- [Screen Resolution Stats Worldwide](https://gs.statcounter.com/screen-resolution-stats)
 
 In the case of high resolution, it should be considered to be scaled.
 - [Display resolution](https://en.wikipedia.org/wiki/Display_resolution)
