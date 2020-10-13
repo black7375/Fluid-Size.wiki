@@ -22,21 +22,23 @@
 Just use the name of the API with `@include`!!
 ```scss
 tag {
-  @include property($size, $max-size);
-  // or
-  @include property($size, $options);
+  @include property($size);
 }
 ```
 
 **Example**
 ```scss
+// Only Single Value
 body {
-  @include font-size(16px, 18px);
+  @include font-size(16px);       // Countable Value    => Calculated
+  @include text-indent(inherit);  // Uncalculated Value => Passed
 }
 
-// or
+// List Value
 body {
-  @include font-size(16px, (max: 18px));
+  @include font-size(16px !important);         // with Uncountable Value
+  @include text-indent(5em hanging each-line); // with Multiple Uncountable Values
+  @include margin(-3px 1em auto);              // with Mixed Value
 }
 ```
 
