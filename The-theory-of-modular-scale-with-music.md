@@ -29,9 +29,9 @@
 
 **Music**
 - [Pitch](https://en.wikipedia.org/wiki/Pitch_(music)): Quality that makes it possible to judge sounds as **"higher"** and **"lower"** in the sense associated with [musical melodies](https://en.wikipedia.org/wiki/Melody).
-- [Interval](https://en.wikipedia.org/wiki/Interval_(music)): Difference in pitch between two sounds.
-- [Scale](https://en.wikipedia.org/wiki/Scale_(music)): Any set of [musical notes](https://en.wikipedia.org/wiki/Musical_note) ordered by fundamental frequency or pitch.
-- [Chord](https://en.wikipedia.org/wiki/Chord_(music)): Any [harmonic](https://en.wikipedia.org/wiki/Harmony) set of pitches consisting of multiple notes (also called "pitches") that are heard as if sounding simultaneously.
+- [Interval](https://en.wikipedia.org/wiki/Interval_(music)): Difference in pitch between **two sounds**.
+- [Scale](https://en.wikipedia.org/wiki/Scale_(music)): Any **set of [musical notes](https://en.wikipedia.org/wiki/Musical_note)** ordered by fundamental frequency or pitch.
+- [Chord](https://en.wikipedia.org/wiki/Chord_(music)): Any **[harmonic](https://en.wikipedia.org/wiki/Harmony) set of pitches** consisting of multiple notes (also called "pitches") that are heard as if sounding simultaneously.
 
 **Map to CSS Size**
 - Pitch => Units(`px`, `pt`, ...ETC)
@@ -39,7 +39,12 @@
 - Scale => number of notes
 - Chord => `h1`, `h2`, `p` harmonic
 
+**Classic Modular Scale**
+- 6, 7, 8, 9, 10, 12, 14, 16, 18, 21, 24, 28, 32, 36, 42, 48, 55, 63, 73, 84, 96, ...
+
 ## Pitch
+Quality that makes it possible to judge sounds as **"higher"** and **"lower"** in the sense associated with [musical melodies](https://en.wikipedia.org/wiki/Melody).
+
 ![1920px-Sine_waves_different_frequencies svg](https://user-images.githubusercontent.com/25581533/92308369-96a3d280-ef8c-11ea-8cd2-4d191a6a1222.png)
 
 [Perceptual](https://en.wikipedia.org/wiki/Perception) property of sounds that allows their ordering on a [frequency](https://en.wikipedia.org/wiki/Frequency)-related scale.
@@ -47,9 +52,11 @@
 Pitch can be determined only in sounds that have a frequency that is clear and stable enough to distinguish from noise.
 
 ### Modular Scale
-
+Various units(`px`, `rem`, ...) of [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/length) can be the standard of high and low.
 
 ## Interval
+Difference in pitch between **two sounds**.
+
 ![Main_intervals_from_C](https://user-images.githubusercontent.com/25581533/92127386-c74f0500-edf0-11ea-9195-0f917662d426.png)
 
 An interval may be described as **horizontal**, **linear**, or **melodic** if it refers to successively sounding tones, such as two adjacent pitches in a melody.  
@@ -73,9 +80,17 @@ An interval may be described as **horizontal**, **linear**, or **melodic** if it
 - **Semitone** is **half tone**
 
 ### Modular Scale
+![modularscale-increase](https://user-images.githubusercontent.com/25581533/91670131-16075100-eb0a-11ea-8e0f-e2c7064581dc.png)
+
+Just as octave units in music have **twice the frequency**, they can grow as in classic modular scale:
+- **6**, ..., **12**, ...,  **24**, ..., **48**, ..., **96**, ...
 
 ## Scale
+ Any **set of [musical notes](https://en.wikipedia.org/wiki/Musical_note)** ordered by fundamental frequency or pitch.
+
 ![Major_scale_in_the_chromatic_circle](https://user-images.githubusercontent.com/25581533/92142173-f5d5db80-ee02-11ea-9826-117606b7bfbd.png)
+
+For example, the [diatonic scale](https://en.wikipedia.org/wiki/Diatonic_scale) consists of 7 out of 12 notes.
 
 **Types of scale**
 |Scale     |number of different pitch classes|
@@ -92,10 +107,55 @@ An interval may be described as **horizontal**, **linear**, or **melodic** if it
 |chromatic |12                               |
 
 ### Modular Scale
+![modularscale-Interval](https://user-images.githubusercontent.com/25581533/91670710-819fed00-eb0f-11ea-8acd-14d92999c719.png)
+
+Simply put, it's like a few notes to the next octave.
+
+Classic modular scale's value is `5`:
+- **6**, 7, 8, 9, 10, **12**, 14, 16, 18, 21, **24**, 28, 32, 36, 42, **48**, 55, 63, 73, 84, **96**, ...
+
+#### Straighten out
+You can now set the default formula for the modular scale.
+
+![Formula](https://render.githubusercontent.com/render/math?math=\huge%20f_i%20=%20f_0%20\times%20r^{i%20\over%20n})
+```latex
+f_i = f_0 \times r^{i \over n}
+```
+- ![f_0](https://render.githubusercontent.com/render/math?math=\large%20f_0): base size, classic defalut is `12pt`
+- ![i](https://render.githubusercontent.com/render/math?math=\large%20i): ![i](https://render.githubusercontent.com/render/math?math=\large%20i)th
+- ![n](https://render.githubusercontent.com/render/math?math=\large%20n): number of notes(interval at which the ratio is made), classic default is `5`
+- ![r](https://render.githubusercontent.com/render/math?math=\large%20r): scale ratio, classic defalut is `2`(`$octave`)
+
 
 ## Reference
+**Book**
+- [The Elements Of Typographic Style 3.0](http://seas3.elte.hu/typo/Bringhurst.pdf): 4.0 is recent
+
+**Article - Sound**
 - [Perception of sound](https://en.wikipedia.org/wiki/Sound#Perception_of_sound)
 - [Sound and Geographic Visualization](https://www.sciencedirect.com/science/article/pii/B9780080424156500156): [Web](https://krygier.owu.edu/krygier_html/krysound.html), [PDF](https://www.researchgate.net/publication/267513434_Sound_and_geographic_visualization_JB_Krygier_Visualization_in_modern_cartography_149-166)
 - [Making Maps with Sound](https://makingmaps.net/2008/03/25/making-maps-with-sound/)
 - [피타고라스 음률 Pythagorean Tuning](http://fluorf.net/lectures/lectures3_5.htm)
 - [Twelfth root of two](https://en.wikipedia.org/wiki/Twelfth_root_of_two)
+
+**Article - Basics**
+- [Defining a Modular Type Scale for Web UI](https://blog.prototypr.io/defining-a-modular-type-scale-for-web-ui-51acd5df31aa): Basics
+- [Exploring Responsive Type Scales](https://medium.com/sketch-app-sources/exploring-responsive-type-scales-cf1da541be54): Apply
+- [Responsive Typography Using Modern CSS](https://stevenloria.com/responsive-typography/)
+- [New type scale](https://www.slideshare.net/liammcmurray/new-type-scale)
+- [Gridlover](https://www.gridlover.net/): Establish a typographic system
+with modular scale & vertical rhythm.
+- [Everything about the Modular Scale Sass Libary and Modular Scale with Typi](https://zellwk.com/blog/modular-scale/)
+
+**Article - Theory**
+- [The typographic scale](https://spencermortensen.com/articles/typographic-scale/): Typo Scale Theory
+- [The Typographic Scale — Reworked!](https://medium.com/@tilougarou/the-typographic-scale-reworked-a1b441b2beb2)
+- [Composing the New Canon: Music, Harmony, Proportion](https://24ways.org/2011/composing-the-new-canon)
+- [Famous Mathematical Sequences and Series](https://edublognss.wordpress.com/2013/04/16/famous-mathematical-sequences-and-series/)
+- [Principle of visual acuity charts class](https://www.slideshare.net/rajukaiti/principle-of-visual-acuity-charts-class)
+- [Modular scale](https://every-layout.dev/rudiments/modular-scale/)
+
+**Scale Calculator**
+- [Modular Scale](https://www.modularscale.com/): Many ratios
+- [A Visual Type Scale](https://type-scale.com/): Alternative
+- [A Typographic Scale Calculator](https://www.layoutgridcalculator.com/typographic-scale/): Various Factors
