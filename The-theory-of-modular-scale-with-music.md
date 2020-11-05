@@ -46,6 +46,9 @@
 
 Pitch can be determined only in sounds that have a frequency that is clear and stable enough to distinguish from noise.
 
+### Modular Scale
+
+
 ## Interval
 ![Main_intervals_from_C](https://user-images.githubusercontent.com/25581533/92127386-c74f0500-edf0-11ea-9195-0f917662d426.png)
 
@@ -85,6 +88,8 @@ An interval may be described as **horizontal**, **linear**, or **melodic** if it
 |octatonic |8                                |
 |decatonic |10                               |
 |chromatic |12                               |
+
+
 
 ## Reference
 - [Perception of sound](https://en.wikipedia.org/wiki/Sound#Perception_of_sound)
