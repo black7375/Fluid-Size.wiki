@@ -9,22 +9,6 @@
 - [Wave Graphs](http://hyperphysics.phy-astr.gsu.edu/hbase/Sound/wavplt.html)
 - [Wave Graphs](http://www.sengpielaudio.com/calculator-wavegraphs.htm)
 
-### Basic of Sound
-#### Pitch
-![Pitch_perception](https://user-images.githubusercontent.com/25581533/92309588-66613180-ef96-11ea-846d-4dd0903d6537.png)
-
-#### Duration
-![Duration_perception](https://user-images.githubusercontent.com/25581533/92309576-4af62680-ef96-11ea-961e-4a919d2c2137.png)
-
-#### Loudness
-![Loudness_perception_v5](https://user-images.githubusercontent.com/25581533/92309619-9f010b00-ef96-11ea-8514-77550bda0d30.gif)
-
-#### Timbre
-![Timbre_perception](https://user-images.githubusercontent.com/25581533/92309630-b8a25280-ef96-11ea-82e6-540232f8c27a.png)
-
-### Visualiazation
-![The_Abstract_Sound_Variables](https://user-images.githubusercontent.com/25581533/92310061-3ae04600-ef9a-11ea-9038-3ef1727c1dce.png)
-
 ## Basic Terminology
 
 **Music**
@@ -39,6 +23,8 @@
 - Scale => number of notes
 - Chord => `h1`, `h2`, `p` harmonic
 
+![The_Abstract_Sound_Variables](https://user-images.githubusercontent.com/25581533/92310061-3ae04600-ef9a-11ea-9038-3ef1727c1dce.png)
+
 **Classic Modular Scale**
 - 6, 7, 8, 9, 10, 12, 14, 16, 18, 21, 24, 28, 32, 36, 42, 48, 55, 63, 73, 84, 96, ...
 
@@ -50,6 +36,8 @@ Quality that makes it possible to judge sounds as **"higher"** and **"lower"** i
 [Perceptual](https://en.wikipedia.org/wiki/Perception) property of sounds that allows their ordering on a [frequency](https://en.wikipedia.org/wiki/Frequency)-related scale.
 
 Pitch can be determined only in sounds that have a frequency that is clear and stable enough to distinguish from noise.
+
+![Pitch_perception](https://user-images.githubusercontent.com/25581533/92309588-66613180-ef96-11ea-846d-4dd0903d6537.png)
 
 ### Modular Scale
 Various units(`px`, `rem`, ...) of [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/length) can be the standard of high and low.
@@ -126,6 +114,11 @@ f_i = f_0 \times r^{i \over n}
 - ![n](https://render.githubusercontent.com/render/math?math=\large%20n): number of notes(interval at which the ratio is made), classic default is `5`
 - ![r](https://render.githubusercontent.com/render/math?math=\large%20r): scale ratio, classic defalut is `2`(`$octave`)
 
+
+## Chord
+
+**Timbre**
+![Timbre_perception](https://user-images.githubusercontent.com/25581533/92309630-b8a25280-ef96-11ea-82e6-540232f8c27a.png)
 
 ## Reference
 **Book**
