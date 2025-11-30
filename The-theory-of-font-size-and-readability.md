@@ -1,12 +1,3 @@
-:rotating_light:**NOTICE**:rotating_light:
-
-I used `https://render.githubusercontent.com/render/math?math=` as a tool for loading formulas, but there may be errors when loading..  
-Please refer to the attached LaTeX code.
-* [A hack for showing LaTeX formulas in GitHub markdown.md](https://gist.github.com/a-rodin/fef3f543412d6e1ec5b6cf55bf197d7b)
-
-If you find the error, I would appreciate it if you correct it.
-
----
 **[:kr:  Korean Docs(한국어)](https://black7375.tumblr.com/post/617559750421446656/)**
 
 <!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
@@ -85,20 +76,17 @@ Assessing readability based on `Arc Minutes` figures is as follows:
 - `20`: Optimal size
 
 Here is a formula that calculates the height of the text we need to figure out.
-It was assumed that ![D](https://render.githubusercontent.com/render/math?math=\large%20D) and ![V](https://render.githubusercontent.com/render/math?math=\large%20V) were known.
+It was assumed that $D$ and $V$ were known.
 
-![formula](https://render.githubusercontent.com/render/math?math=\huge%20H%20=%201000%20\times%20D%20\times%20\tan({V%20\over%2060}))
-```latex
-H = 1000 \times D \times \tan({V \over 60})
-```
+$$H = 1000 \times D \times \tan({V \over 60})$$
 
 ![Screenshot_2020-05-08 Human Factors Design Guidance - 812360_humanfactorsdesignguidance pdf](https://user-images.githubusercontent.com/25581533/89019782-5e660000-d30d-11ea-89c3-76b902d4fce0.png)
-- ![H](https://render.githubusercontent.com/render/math?math=\large%20H): Symbol Height(`Millimeter`)
-- ![D](https://render.githubusercontent.com/render/math?math=\large%20D): Distance to Screen(`Meter`)
-- ![V](https://render.githubusercontent.com/render/math?math=\large%20V): Visual Angle(`Arc Minutes`)
+- $H$: Symbol Height(`Millimeter`)
+- $D$: Distance to Screen(`Meter`)
+- $V$: Visual Angle(`Arc Minutes`)
 
 
-![H](https://render.githubusercontent.com/render/math?math=\large%20H) is the goal and I called it `fit size`.
+$H$ is the goal and I called it `fit size`.
 
 ### Convert to familiar units
 
@@ -109,79 +97,58 @@ If you do some processing on this, you can get a `point` unit value  with a simp
 
 Based on the two expressions:
 
-![formula](https://render.githubusercontent.com/render/math?math=\huge%20H_s%20=%20\frac{S}{\sqrt{R^2%20%2B%201}})
-```latex
-H_s = \frac{S}{\sqrt{R^2 + 1}}
-```
-- ![H_s](https://render.githubusercontent.com/render/math?math=\large%20H_s): Inch based Height(`Inch`)
-- ![S](https://render.githubusercontent.com/render/math?math=\large%20S): Screen's Diagonal(`Inch`)
+$$H_s = \frac{S}{\sqrt{R^2 + 1}}$$
 
-![formula](https://render.githubusercontent.com/render/math?math=\huge%20R%20=%20{w%20\over%20h})
-```latex
-R = {w \over h}
-```
-- ![R](https://render.githubusercontent.com/render/math?math=\large%20R): Aspect ratio(`Number`)
-- ![w](https://render.githubusercontent.com/render/math?math=\large%20w): Horizontal Resolution(`Pixel`)
-- ![h](https://render.githubusercontent.com/render/math?math=\large%20h): Vertical Resolution(`Pixel`)
+- $H_s$: Inch based Height(`Inch`)
+- $S$: Screen's Diagonal(`Inch`)
+
+$$R = {w \over h}$$
+
+- $R$: Aspect ratio(`Number`)
+- $w$: Horizontal Resolution(`Pixel`)
+- $h$: Vertical Resolution(`Pixel`)
 
 **Result**
 
 This equation is derived.
 
-![formola](https://render.githubusercontent.com/render/math?math=\huge%20T%20=%20H%20\times%20{h%20\over%20H_s}%20\div%2072)
-```latex
-T = H \times {h \over H_s} \div 72
-```
-- ![T](https://render.githubusercontent.com/render/math?math=\large%20T): Text Height(`Point`)
+$$T = H \times {h \over H_s} \div 72$$
+- $T$: Text Height(`Point`)
 
 
 Very simple, right?  
 All numbers are assumed to be positive:
 
-![formula](https://render.githubusercontent.com/render/math?math=\huge%20T%20=%20\frac{125%20\times%20D%20\times%20\tan({V%20\over%2060})%20\times%20\sqrt{w^2%20%2B%20h^2}}{9%20\times%20S})
-```latex
-T = \frac{125 \times D \times \tan({V \over 60}) \times \sqrt{w^2 + h^2}}{9 \times S}
-```
+$$T = \frac{125 \times D \times \tan({V \over 60}) \times \sqrt{w^2 + h^2}}{9 \times S}$$
 
 **Other units cleanup**
-- ![D_{mm}](https://render.githubusercontent.com/render/math?math=\large%20D_{mm}): `Meter` * `0.001` => `Millimeter`
-- ![\tan()](https://render.githubusercontent.com/render/math?math=\large%20\tan()): `Arc Minutes` * `π / (180 * 60)` => `Radian` (The basic unit of trigonometric functions is `Radian`.)
+- $D_{mm}$: `Meter` * `0.001` => `Millimeter`
+- $\tan()$: `Arc Minutes` * `π / (180 * 60)` => `Radian` (The basic unit of trigonometric functions is `Radian`.)
 
-![formula](https://render.githubusercontent.com/render/math?math=\huge%20T%20=%20\frac{D_{mm}%20\times%20\tan({\pi%20\times%20V%20\over%2010800})%20\times%20\sqrt{w^2%20%2B%20h^2}}{72%20\times%20S})
-```latex
-T = \frac{D_{mm} \times \tan({\pi \times V \over 10800}) \times \sqrt{w^2 + h^2}}{72 \times S}
-```
+$$T = \frac{D_{mm} \times \tan({\pi \times V \over 10800}) \times \sqrt{w^2 + h^2}}{72 \times S}$$
 
 #### `Point` to `Pixel` && Redefined
 
 Finally, you can convert `Point` to `Pixel` units used on the web.
 - [CSS Length Explained](https://hacks.mozilla.org/2013/09/css-length-explained/)
 
-CSS standards are 96dpi, so multiply by ![formula](https://render.githubusercontent.com/render/math?math=\Large%20{96%20\over%2072}%20=%20{4%20\over%203}) to finish.
+CSS standards are 96dpi, so multiply by ${96 \over 72} = {4 \over 3}$ to finish.
 
-![formula](https://render.githubusercontent.com/render/math?math=\huge%20T%20=%20\frac{D%20\times%20\tan({\pi%20\times%20V%20\over%2010800})%20\times%20\sqrt{w^2%20%2B%20h^2}}{54%20\times%20S})
-```latex
-T = \frac{D \times \tan({\pi \times V \over 10800}) \times \sqrt{w^2 + h^2}}{54 \times S}
-```
-- ![T](https://render.githubusercontent.com/render/math?math=\large%20T): Text Height(`Pixel`)
-- ![D](https://render.githubusercontent.com/render/math?math=\large%20D): Distance to Screen(`Millimeter`)
-- ![V](https://render.githubusercontent.com/render/math?math=\large%20V): Visual Angle(`Arc Minutes`)
-- ![S](https://render.githubusercontent.com/render/math?math=\large%20S): Screen's Diagonal(`Inch`)
-- ![w](https://render.githubusercontent.com/render/math?math=\large%20w): Horizontal Resolution(`Pixel`)
-- ![h](https://render.githubusercontent.com/render/math?math=\large%20h): Vertical Resolution(`Pixel`)
+$$T = \frac{D \times \tan({\pi \times V \over 10800}) \times \sqrt{w^2 + h^2}}{54 \times S}$$
+- $T$: Text Height(`Pixel`)
+- $D$: Distance to Screen(`Millimeter`)
+- $V$: Visual Angle(`Arc Minutes`)
+- $S$: Screen's Diagonal(`Inch`)
+- $w$: Horizontal Resolution(`Pixel`)
+- $h$: Vertical Resolution(`Pixel`)
 
 In addition,
 
-![ppi](https://render.githubusercontent.com/render/math?math=\huge%20ppi%20=%20{\sqrt{w^2%20%2B%20h^2}%20\over%20S})
-```latex
-ppi = {\sqrt{w^2 + h^2} \over S}
-```
+$$ppi = {\sqrt{w^2 + h^2} \over S}$$
 is a `ppi`, so if you know the `ppi` value in advance,
 
-![formula](https://render.githubusercontent.com/render/math?math=\huge%20T%20=%20\frac{D%20\times%20\tan({\pi%20\times%20V%20\over%2010800})%20\times%20ppi}{54})
-```latex
-T = \frac{D \times \tan({\pi \times V \over 10800}) \times ppi}{54}
-```
+$$T = \frac{D \times \tan({\pi \times V \over 10800}) \times ppi}{54}$$
+
 It can be processed more simply as above.
 
 ### Summary
@@ -245,13 +212,11 @@ Use [viewports](https://developer.mozilla.org/en-US/docs/Glossary/Viewport) that
 
 like this
 
-![formula](https://render.githubusercontent.com/render/math?math=\huge%20vw%20=%20{T%20\over%20w}%20\times%20100)
-```latex
-vw = {T \over w} \times 100
-```
-- ![vw](https://render.githubusercontent.com/render/math?math=\large%20vw): Text Size(`VW`)
-- ![T](https://render.githubusercontent.com/render/math?math=\large%20T): Text Size(`Pixel`)
-- ![w](https://render.githubusercontent.com/render/math?math=\large%20w): Horizontal Resolution(`Pixel`)
+$$vw = {T \over w} \times 100$$
+
+- $vw$: Text Size(`VW`)
+- $T$: Text Size(`Pixel`)
+- $w$: Horizontal Resolution(`Pixel`)
 
 Using `vw`, you can always display the same ratio.  
 However, there is no guarantee that the same ratio is the `fit size`.
@@ -305,15 +270,12 @@ It uses It sets the `$min size`, `$max-size`, `$min-width` and `$max-width` to a
 This called `CSS locks`.
 
 Here’s the math, with credit to Mike Riethmuller:  
-![formula](https://render.githubusercontent.com/render/math?math=\huge%20F%20=%20T_m%20%2B%20((T_M%20-%20T_m)%20\times%20\frac{100vw%20-%20w_m}{w_M%20-%20w_m}))
-```latex
-F = T_m + ((T_M - T_m) \times \frac{100vw - w_m}{w_M - w_m})
-```
-- ![F](https://render.githubusercontent.com/render/math?math=\large%20F): Fluid Size(`Calc()`)
-- ![T_m](https://render.githubusercontent.com/render/math?math=\large%20T_m): Minimum Text Size(`Pixel`)
-- ![T_M](https://render.githubusercontent.com/render/math?math=\large%20T_M): Maximum Text Size(`Pixel`)
-- ![w_m](https://render.githubusercontent.com/render/math?math=\large%20w_m): Minimum Width(`Pixel`)
-- ![w_M](https://render.githubusercontent.com/render/math?math=\large%20w_M): Maximum Width(`Pixel`)
+$$F = T_m + ((T_M - T_m) \times \frac{100vw - w_m}{w_M - w_m})$$
+- $F$: Fluid Size(`Calc()`)
+- $T_m$: Minimum Text Size(`Pixel`)
+- $T_M$: Maximum Text Size(`Pixel`)
+- $w_m$: Minimum Width(`Pixel`)
+- $w_M$: Maximum Width(`Pixel`)
 
 The expression is tidy.  
 But if there is one drawback, it is expressed as follows and is not abbreviated.
@@ -330,31 +292,22 @@ Let's make it the ideal form that we first envisioned.
 
 Based on the two expressions:
 
-![formula](https://render.githubusercontent.com/render/math?math=\huge%20F_r%20=%20\frac{T_M%20-%20T_m}{w_M%20-%20w_m})
-```latex
-F_r = \frac{T_M - T_m}{w_M - w_m}
-```
-- ![F_r](https://render.githubusercontent.com/render/math?math=\large%20F_r): Fluid Rate(`Number`)
+$$F_r = \frac{T_M - T_m}{w_M - w_m}$$
+- $F_r$: Fluid Rate(`Number`)
 
-![formula](https://render.githubusercontent.com/render/math?math=\huge%20F_b%20=%20T_m%20-%20(F_r%20\times%20w_m))
-```latex
-F_b = T_m - (F_r \times w_m)
-```
-- ![F_b](https://render.githubusercontent.com/render/math?math=\large%20F_b): Based Size(`Pixel`)
+$$F_b = T_m - (F_r \times w_m)$$
+- $F_b$: Based Size(`Pixel`)
 
 **Result**
 
 Combine like this.
 
-![formola](https://render.githubusercontent.com/render/math?math=\huge%20F%20=%20\pm%20F_b%20%2B%20(100%20\times%20F_r)vw)
-```latex
-F = \pm F_b + (100 \times F_r)vw
-```
+$$F = \pm F_b + (100 \times F_r)vw$$
 
 Shall we actually put in a value?
-- ![F_r](https://render.githubusercontent.com/render/math?math=\large%20F_r): `0.00338`
-- ![F_b](https://render.githubusercontent.com/render/math?math=\large%20F_b): `13.405px`
-- ![F](https://render.githubusercontent.com/render/math?math=\large%20F): `calc(13.405px + 0.33789vw)`
+- $F_r$: `0.00338`
+- $F_b$: `13.405px`
+- $F$: `calc(13.405px + 0.33789vw)`
 
 Yes!! Now we've achieved the form we want :tada::tada:
 
